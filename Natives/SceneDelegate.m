@@ -4,6 +4,46 @@
 
 extern UIWindow *mainWindow;
 
+static UIColor *futuristicAccent(void) {
+    return [UIColor colorWithRed:0.0 green:0.88 blue:0.76 alpha:1.0];
+}
+
+static void applyFuturisticTheme(void) {
+    UIColor *accent = futuristicAccent();
+
+    UINavigationBarAppearance *nav = [[UINavigationBarAppearance alloc] init];
+    [nav configureWithTransparentBackground];
+    nav.backgroundEffect = [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemUltraThinMaterialDark];
+    nav.backgroundColor = [UIColor colorWithWhite:0.04 alpha:0.55];
+    nav.titleTextAttributes = @{NSForegroundColorAttributeName: UIColor.whiteColor};
+    nav.largeTitleTextAttributes = @{NSForegroundColorAttributeName: UIColor.whiteColor};
+    nav.shadowColor = [UIColor colorWithWhite:1.0 alpha:0.10];
+    UINavigationBar *navBar = [UINavigationBar appearance];
+    navBar.standardAppearance = nav;
+    navBar.scrollEdgeAppearance = nav;
+    navBar.compactAppearance = nav;
+    navBar.tintColor = accent;
+
+    UIToolbarAppearance *bar = [[UIToolbarAppearance alloc] init];
+    [bar configureWithTransparentBackground];
+    bar.backgroundEffect = [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemUltraThinMaterialDark];
+    bar.backgroundColor = [UIColor colorWithWhite:0.04 alpha:0.55];
+    bar.shadowColor = [UIColor colorWithWhite:1.0 alpha:0.10];
+    UIToolbar *toolbar = [UIToolbar appearance];
+    toolbar.standardAppearance = bar;
+    toolbar.scrollEdgeAppearance = bar;
+    toolbar.compactAppearance = bar;
+    toolbar.tintColor = accent;
+
+    [UITableView appearance].backgroundColor = [UIColor colorWithWhite:0.03 alpha:1.0];
+    [UITableViewCell appearance].backgroundColor = [UIColor colorWithWhite:0.10 alpha:0.72];
+    [UISwitch appearance].onTintColor = accent;
+    [UISlider appearance].tintColor = accent;
+    if (@available(iOS 13.0, *)) {
+        [UISegmentedControl appearance].selectedSegmentTintColor = accent;
+    }
+}
+
 @interface SceneDelegate ()
 
 @end
@@ -16,6 +56,9 @@ extern UIWindow *mainWindow;
     self.window = [[UIWindow alloc] initWithWindowScene:windowScene];
     self.window.frame = windowScene.coordinateSpace.bounds;
     mainWindow = self.window;
+    self.window.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
+    self.window.backgroundColor = UIColor.blackColor;
+    applyFuturisticTheme();
     launchInitialViewController(self.window);
     [self.window makeKeyAndVisible];
 }

@@ -219,6 +219,18 @@
             performSelector:@selector(imageName)]];
         cell.imageView.image = [cell.imageView.image _imageWithSize:CGSizeMake(40, 40)];
     }
+
+    cell.backgroundColor = [UIColor colorWithWhite:0.11 alpha:0.72];
+    cell.textLabel.textColor = UIColor.whiteColor;
+    cell.tintColor = [UIColor colorWithRed:0.0 green:0.88 blue:0.76 alpha:1.0];
+    cell.layer.cornerRadius = 14;
+    cell.layer.cornerCurve = kCACornerCurveContinuous;
+    cell.layer.borderWidth = 1.0 / UIScreen.mainScreen.scale;
+    cell.layer.borderColor = [UIColor colorWithWhite:1.0 alpha:0.14].CGColor;
+    cell.layer.masksToBounds = YES;
+    UIView *glassSelection = [[UIView alloc] initWithFrame:cell.bounds];
+    glassSelection.backgroundColor = [UIColor colorWithRed:0.0 green:0.88 blue:0.76 alpha:0.18];
+    cell.selectedBackgroundView = glassSelection;
     return cell;
 }
 

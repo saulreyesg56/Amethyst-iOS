@@ -4,6 +4,7 @@
 #import "LauncherNavigationController.h"
 #import "LauncherPreferences.h"
 #import "utils.h"
+#import <QuartzCore/QuartzCore.h>
 
 extern NSMutableDictionary *prefDict;
 
@@ -15,7 +16,17 @@ extern NSMutableDictionary *prefDict;
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.view.backgroundColor = UIColor.systemBackgroundColor;
+    self.view.backgroundColor = UIColor.blackColor;
+    CAGradientLayer *glassBackground = [CAGradientLayer layer];
+    glassBackground.frame = self.view.bounds;
+    glassBackground.autoresizingMask = kCALayerWidthSizable | kCALayerHeightSizable;
+    glassBackground.colors = @[
+        (id)[UIColor colorWithWhite:0.13 alpha:1.0].CGColor,
+        (id)[UIColor colorWithWhite:0.02 alpha:1.0].CGColor
+    ];
+    glassBackground.startPoint = CGPointMake(0.0, 0.0);
+    glassBackground.endPoint = CGPointMake(1.0, 1.0);
+    [self.view.layer insertSublayer:glassBackground atIndex:0];
     if ([getPrefObject(@"control.control_safe_area") length] == 0) {
         setPrefObject(@"control.control_safe_area", NSStringFromUIEdgeInsets(getDefaultSafeArea()));
     }
